@@ -17,7 +17,7 @@ The main method in mrtwin.py is mrtwin. This method requires five arguments: bet
 
 Most of the remaining arguments allow the user to specify which family data they have available. If the user has trio data, they need to provide the genotypes of the parents (par1_geno and par2_geno) and of the children (child_geno). These are matrices (i.e. 2-d numpy arrays) where each column is a SNP and each row is a sample/person. If the user has only one parent available, they simply do not specify par2_geno. If the user has sibling data available, they provide sib_genos, which is a 3-d numpy array where each entry is the genotype matrix for a sibling.
 
-Finally, the user can specify num_twins (the number of digital twins to simulate) and mr_method, which can be 'ivw', 'egger', 'median', or 'mode'. We recommend leaving these at their default values of 999 and ivw.
+Finally, the user can specify num_twins (the number of digital twins to simulate) and mr_method, which can be 'ivw', 'egger', 'median', or 'mode'. We recommend leaving these at their default values of 999 and ivw. There is also a num_procs flag, specifying the number of processing cores to use in parallel; by default it is set to 1. If set to greater than 1, multiprocessing is used to generate digital twins and compute their statistics in parallel, speeding up MR-Twin.
 
 Generally the easiest way to run mrtwin is to compile the necessary input files, read them in using numpy, and then call mrtwin. An example of this is shown in the Demo page.
 
